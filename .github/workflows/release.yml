@@ -46,6 +46,10 @@ jobs:
         working-directory: android
         # Quiet: this repository's logs are public.
         run: ./gradlew testDebugUnitTest --no-daemon -q
+      - name: Lint
+        working-directory: android
+        # Lint prints source lines on failure and these logs are public, so hide its output.
+        run: ./gradlew lintDebug --no-daemon -q > /dev/null 2>&1 || { echo "Lint found errors. Run lintDebug locally for details."; exit 1; }
       - name: Decode signing key
         env:
           KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
