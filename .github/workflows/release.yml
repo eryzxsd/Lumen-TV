@@ -106,6 +106,9 @@ jobs:
         with:
           repository: eryzxsd/Lumen-TV-source
           token: ${{ secrets.SOURCE_REPO_TOKEN }}
+          # Only the desktop app (and the files at the top, like VERSION): some Android test files
+          # have paths longer than Windows allows.
+          sparse-checkout: desktop
       - name: Rust
         shell: bash
         run: rustup toolchain install stable --profile minimal && rustup default stable
