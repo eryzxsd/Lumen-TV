@@ -2,11 +2,14 @@
 
 # Lumen TV
 
-An IPTV player for Android phones, tablets and Android TV. It loads the **[iptv-org](https://github.com/iptv-org/iptv)**
+An IPTV player for Android phones, tablets, Android TV and Windows. It loads the **[iptv-org](https://github.com/iptv-org/iptv)**
 public playlist and the **[epgshare01](https://epgshare01.online/)** TV guide by default, so it works as soon as you open it.
 
 **[Download the latest APK](https://github.com/eryzxsd/Lumen-TV/releases/latest)** (Android 7.0 or newer). New versions
 install over the old one, so you keep your favorites and settings.
+
+**Windows:** download `LumenTV-Windows-<version>.zip` from the same [release](https://github.com/eryzxsd/Lumen-TV/releases/latest),
+unzip it anywhere and run `LumenTV.exe` (Windows 10 or 11, 64-bit). Keep `libmpv-2.dll` next to it: it plays the video.
 
 ## Features
 
