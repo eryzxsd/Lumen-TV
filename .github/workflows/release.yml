@@ -1,9 +1,10 @@
 name: Release
 
-# Builds the Android APK and the Windows app, and publishes them as a release of this (public) repository.
+# Builds the Android APK and publishes it as a release of this (public) repository. The Windows app has
+# its own workflow (release-desktop.yml) and its own releases, so each app only updates when it changed.
 # The code is closed source: it lives in the private eryzxsd/Lumen-TV-source repository, which this
 # workflow checks out with a read-only token (SOURCE_REPO_TOKEN). This repository only holds the
-# README, the logo and this workflow, so its releases offer the APK and the Windows zip, and no source.
+# README, the logo and the workflows, so its releases offer the APK, and no source.
 # Run it from the Actions tab ("Run workflow").
 on:
   workflow_dispatch:
@@ -98,84 +99,15 @@ jobs:
           path: meta/
           if-no-files-found: error
 
-  windows:
-    name: Windows app
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          repository: eryzxsd/Lumen-TV-source
-          token: ${{ secrets.SOURCE_REPO_TOKEN }}
-          # Only the desktop app (and the files at the top, like VERSION): some Android test files
-          # have paths longer than Windows allows.
-          sparse-checkout: desktop
-      - name: Rust
-        shell: bash
-        run: rustup toolchain install stable --profile minimal && rustup default stable
-      - name: Tests
-        working-directory: desktop
-        shell: bash
-        # Quiet: this repository's logs are public.
-        run: cargo test --release -q > /dev/null 2>&1 || { echo "Desktop tests failed. Run cargo test locally for details."; exit 1; }
-      - name: Build
-        working-directory: desktop
-        shell: bash
-        run: cargo build --release -q 2> build.log || { echo "Desktop build failed. Build locally for details."; exit 1; }
-      - name: Video player (LGPL libmpv)
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          # libmpv is LGPL: it ships as its own DLL next to the app, which anyone may swap for their own build.
-          NAME=$(gh api repos/zhongfly/mpv-winbuild/releases/latest --jq '.assets[].name' | grep -E '^mpv-dev-lgpl-x86_64-[0-9]{8}' | head -1)
-          if [ -z "$NAME" ]; then
-            echo "::error::No LGPL libmpv build found in zhongfly/mpv-winbuild's latest release."
-            gh api repos/zhongfly/mpv-winbuild/releases/latest --jq '.assets[].name'
-            exit 1
-          fi
-          echo "Using $NAME"
-          gh release download --repo zhongfly/mpv-winbuild --pattern "$NAME" --dir mpv
-          7z x "mpv/$NAME" -ompv/x > /dev/null
-          DLL=$(find mpv/x -iname 'libmpv-2.dll' | head -1)
-          test -n "$DLL" || { echo "::error::libmpv-2.dll not found in $NAME"; exit 1; }
-          VERSION=$(tr -d '[:space:]' < VERSION)
-          mkdir -p "pack/LumenTV"
-          cp desktop/target/release/LumenTV.exe "$DLL" pack/LumenTV/
-          curl -sSfL https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt -o pack/LumenTV/LGPL-2.1.txt
-          printf '%s\r\n' \
-            "Lumen TV for Windows $VERSION" \
-            "" \
-            "Run LumenTV.exe. Keep libmpv-2.dll in the same folder: it plays the video." \
-            "" \
-            "Third-party software" \
-            "- libmpv-2.dll: mpv (https://mpv.io) with FFmpeg, under the GNU LGPL 2.1 or later (see LGPL-2.1.txt)." \
-            "  Build: $NAME from https://github.com/zhongfly/mpv-winbuild" \
-            "  Source: https://github.com/mpv-player/mpv and https://ffmpeg.org" \
-            "  You may replace libmpv-2.dll with your own build of libmpv." \
-            "- The interface is made with Slint (https://slint.dev) under its royalty-free license." \
-            > pack/LumenTV/THIRD-PARTY-NOTICES.txt
-          mkdir -p out
-          (cd pack && 7z a -tzip "../out/LumenTV-Windows-${VERSION}.zip" LumenTV > /dev/null)
-          ls -la out
-      - uses: actions/upload-artifact@v7
-        with:
-          name: windows
-          path: out/*.zip
-          if-no-files-found: error
-
   release:
     name: Publish release
-    needs: [android, windows]
+    needs: [android]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with:
           name: android
-          path: artifacts
-      - uses: actions/download-artifact@v8
-        with:
-          name: windows
           path: artifacts
       - uses: actions/download-artifact@v8
         with:
