@@ -74,7 +74,7 @@ jobs:
           VERSION=$(tr -d '[:space:]' < desktop/VERSION)
           mkdir -p "pack/LumenTV"
           cp desktop/target/release/LumenTV.exe "$DLL" pack/LumenTV/
-          curl -sSfL https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt -o pack/LumenTV/LGPL-2.1.txt
+          cp desktop/LGPL-2.1.txt pack/LumenTV/
           printf '%s\r\n' \
             "Lumen TV for Windows $VERSION" \
             "" \
