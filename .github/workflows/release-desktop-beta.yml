@@ -45,11 +45,11 @@ jobs:
           try { winui\tools\pack.ps1 *> pack.log } catch { "The beta didn't build. Run the private test workflow for details."; exit 1 }
           New-Item -ItemType Directory meta | Out-Null
           Copy-Item winui\release-notes.md meta
-          (Get-ChildItem zip\*.zip).BaseName -replace "^LumenTV-Windows-", "" | Set-Content -NoNewline meta\VERSION
+          (Get-ChildItem setup\*.exe).BaseName -replace "^LumenTV-Setup-", "" | Set-Content -NoNewline meta\VERSION
       - uses: actions/upload-artifact@v7
         with:
           name: windows
-          path: zip/*.zip
+          path: setup/*.exe
           if-no-files-found: error
       - uses: actions/upload-artifact@v7
         with:
