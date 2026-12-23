@@ -1,0 +1,89 @@
+name: Release Windows beta
+
+# Builds the beta of the new Windows app and publishes it as a pre-release (tag desktop-v<version>, a
+# version with "beta" in it) of this (public) repository. The code is closed source: it lives in the
+# private eryzxsd/Lumen-TV-source repository, checked out with a read-only token (SOURCE_REPO_TOKEN).
+# The current Windows app and the Android app don't offer pre-releases as updates, and this is never
+# marked "latest". Run it from the Actions tab ("Run workflow").
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-desktop-beta
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Windows beta
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: eryzxsd/Lumen-TV-source
+          token: ${{ secrets.SOURCE_REPO_TOKEN }}
+          persist-credentials: false
+          sparse-checkout: |
+            desktop
+            winui
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Test and build
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DOTNET_NOLOGO: "1"
+          DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+        # Quiet: this repository's logs are public.
+        run: |
+          rustup toolchain install stable --profile minimal; rustup default stable
+          try { winui\tools\pack.ps1 *> pack.log } catch { "The beta didn't build. Run the private test workflow for details."; exit 1 }
+          New-Item -ItemType Directory meta | Out-Null
+          Copy-Item winui\release-notes.md meta
+          (Get-ChildItem zip\*.zip).BaseName -replace "^LumenTV-Windows-", "" | Set-Content -NoNewline meta\VERSION
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows
+          path: zip/*.zip
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          name: meta
+          path: meta/
+          if-no-files-found: error
+
+  release:
+    name: Publish pre-release
+    needs: [build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: windows
+          path: artifacts
+      - uses: actions/download-artifact@v8
+        with:
+          name: meta
+          path: meta
+      - name: Version
+        id: v
+        run: |
+          VERSION=$(tr -d '[:space:]' < meta/VERSION)
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+-beta\.[0-9]+$ ]] || { echo "::error::Not a beta version"; exit 1; }
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          ls -la artifacts
+      - uses: softprops/action-gh-release@v3
+        with:
+          tag_name: desktop-v${{ steps.v.outputs.version }}
+          name: Lumen TV for Windows ${{ steps.v.outputs.version }}
+          target_commitish: ${{ github.sha }}
+          body_path: meta/release-notes.md
+          files: artifacts/*
+          fail_on_unmatched_files: true
+          prerelease: true
+          make_latest: false
