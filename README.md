@@ -2,25 +2,46 @@
 
 # Lumen TV
 
-An IPTV player for Android phones, tablets, Android TV and Windows. It loads the **[iptv-org](https://github.com/iptv-org/iptv)**
-public playlist and the **[epgshare01](https://epgshare01.online/)** TV guide by default, so it works as soon as you open it.
+Free live TV for Android phones, tablets, Android TV and Windows. Channels and a TV guide are already set up, so it works
+as soon as you open it, and you can add your own playlists.
 
-**[Download the latest APK](https://github.com/eryzxsd/Lumen-TV/releases/latest)** (Android 7.0 or newer). New versions
-install over the old one, so you keep your favorites and settings.
+## Download
 
-**Windows:** download `LumenTV-Windows-<version>.zip` from the same [release](https://github.com/eryzxsd/Lumen-TV/releases/latest),
-unzip it anywhere and run `LumenTV.exe` (Windows 10 or 11, 64-bit). Keep `libmpv-2.dll` next to it: it plays the video.
+| | Get it | Needs |
+|---|---|---|
+| **Android phone, tablet and TV** | [Latest version](https://github.com/eryzxsd/Lumen-TV/releases/latest): `LumenTV-<version>.apk` | Android 7.0 or newer |
+| **Windows (beta)** | [Newest beta](https://github.com/eryzxsd/Lumen-TV/releases?q=beta&expanded=true): `LumenTV-Setup-<version>.exe` from the one at the top | Windows 10 (1809 or newer) or 11, 64-bit |
+
+New versions install over the old one, so you keep your favorites and settings. Both apps tell you when there's an update.
+
+- On Android, you may have to allow installing apps from your browser first.
+- On Windows, you may see "Windows protected your PC", because the setup file isn't signed. Choose **More info**, then **Run anyway**.
+- The older Windows app that came as a zip isn't updated anymore. The beta replaces it.
 
 ## Features
 
-- **Home** with a live preview, what's on now, starting soon, your recordings and recommendations; pull down to refresh.
-- **Player** with subtitles, audio tracks, quality, aspect ratio, sleep timer, picture-in-picture, Chromecast, rewind
-  and catch-up of past shows, recording, multi-view (up to 4 channels) and live stream stats.
-- **Channels** by category, country, favorites, recently watched and your own lists, with your own channel numbers;
-  a **TV guide** with reminders; and **search** across channels and shows.
-- **Profiles** ("Who's watching?") with their own favorites, history and lists, kids profiles and profile PINs.
-- **Your own playlists** (M3U links and IPTV provider logins), a **parental lock**, and **backup and restore**.
-- **Android TV**: an interface made for the remote, a row on the TV's home screen, voice search, and your phone as a remote.
+- **Home**: a big banner with a picture or silent live preview of what's on, and rows with what's on now, what starts
+  soon and channels picked for you.
+- **TV guide** with reminders, and **search** across channels and shows.
+- **Recording**, also of every episode of a show, without the repeats.
+- **Player** with subtitles, audio tracks, quality, sound sync, rewind, past shows on channels that offer them, and a sleep timer.
+- **Multi-view** to watch several channels at once, a **mini player**, and **casting** to a Chromecast.
+- **Favorites** in your own order, and your own channel lists.
+- **Profiles** for everyone at home, with kids profiles, PINs and a parental lock.
+- **Your own playlists**: M3U links and IPTV provider logins.
+- **Backup and restore**. Windows can also open a backup from your phone or TV.
+
+**Only on Android:** made for the remote on Android TV, with voice search and your phone as a remote, and a few small games.
+
+## Where the channels come from
+
+Lumen TV doesn't host any channels. It plays public streams from these lists, and you can turn each of them off in Settings:
+
+- **Channels**: [iptv-org](https://github.com/iptv-org/iptv), [Free-TV](https://github.com/Free-TV/IPTV), and free services such as
+  Pluto TV, Samsung TV Plus, Plex, Roku and Tubi.
+- **TV guide**: [epgshare01](https://epgshare01.online/) and the free services' own guides. You can add more countries in Settings.
+
+Some channels only work in certain countries or are offline at times. The app marks the ones that don't work.
 
 ## License
 
