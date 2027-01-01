@@ -22,16 +22,19 @@ New versions install over the old one, so you keep your favorites and settings. 
 
 - **Home**: a big banner with a picture or silent live preview of what's on, and rows with what's on now, what starts
   soon and channels picked for you.
+- **Surf**: go through live TV one channel after another. Swipe on a phone, press up and down on a TV, or scroll on Windows.
 - **TV guide** with reminders, and **search** across channels and shows.
 - **Recording**, also of every episode of a show, without the repeats.
 - **Player** with subtitles, audio tracks, quality, sound sync, rewind, past shows on channels that offer them, and a sleep timer.
+- **Clip that**: save the last 30 seconds as a video and send it to someone.
 - **Multi-view** to watch several channels at once, a **mini player**, and **casting** to a Chromecast.
 - **Favorites** in your own order, and your own channel lists.
 - **Profiles** for everyone at home, with kids profiles, PINs and a parental lock.
 - **Your own playlists**: M3U links and IPTV provider logins.
 - **Backup and restore**. Windows can also open a backup from your phone or TV.
 
-**Only on Android:** made for the remote on Android TV, with voice search and your phone as a remote, and a few small games.
+**Only on Android:** made for the remote on Android TV, with voice search, your phone as a remote, and a screensaver that
+shows what's on now. Also a few small games.
 
 ## Where the channels come from
 
