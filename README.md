@@ -22,7 +22,7 @@ New versions install over the old one, so you keep your favorites and settings. 
 
 - **Home**: a big banner with a picture or silent live preview of what's on, and rows with what's on now, what starts
   soon and channels picked for you.
-- **Surf**: go through live TV one channel after another. Swipe on a phone, press up and down on a TV, or scroll on Windows.
+- **Surf**: go through live TV one channel after another. Swipe on a phone, press up and down on a TV, or scroll on Windows. Pick what you want to see (sports, movies, news and more), or turn on auto surf and lean back.
 - **TV guide** with reminders, and **search** across channels and shows.
 - **Recording**, also of every episode of a show, without the repeats.
 - **Player** with subtitles, audio tracks, quality, sound sync, rewind, past shows on channels that offer them, and a sleep timer.
